@@ -32,6 +32,13 @@ function jsonLd(ctx, page) {
       areaServed: 'Worldwide',
       knowsLanguage: ['en', 'sq'],
       sameAs: [site.instagram, site.linkedin],
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: site.email, telephone: site.phone, availableLanguage: ['English', 'Albanian'] },
+      knowsAbout: ['Brand identity', 'Digital advertising', 'Google Ads', 'Meta Ads', 'TikTok Ads', 'LinkedIn Ads', 'Web design', 'Content marketing', 'CRM', 'Marketing automation'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Grow Base services',
+        itemListElement: ['Brand identity', 'Advertising', 'Websites & content', 'CRM & automation'].map((n) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n } })),
+      },
     },
     {
       '@type': 'WebSite',
@@ -74,7 +81,33 @@ function jsonLd(ctx, page) {
       author: { '@id': orgId },
       publisher: { '@id': orgId },
       image: `${site.url}/og/og-${lang}.jpg`,
+      keywords: page.article.tag,
+      citation: (page.article.sources || []).map((x) => ({ '@type': 'CreativeWork', name: x.t, url: x.u })),
+      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.page-hero .lead', '.callout p'] },
     });
+  }
+  // Answer-engine friendly entities: all generated from the same data that is visible on the page
+  if (page.faq) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      inLanguage: lang,
+      mainEntity: page.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+    });
+  }
+  if (page.howto) {
+    graph.push({
+      '@type': 'HowTo',
+      '@id': `${pageUrl}#howto`,
+      name: page.howto.name,
+      inLanguage: lang,
+      step: page.howto.steps.map((st, i) => ({ '@type': 'HowToStep', position: i + 1, name: st.name, text: st.text })),
+    });
+  }
+  if (page.services) {
+    for (const sv of page.services) {
+      graph.push({ '@type': 'Service', '@id': `${pageUrl}#${sv.id}`, name: sv.name, description: sv.description, serviceType: sv.name, provider: { '@id': orgId }, areaServed: 'Worldwide', inLanguage: lang, url: `${pageUrl}#${sv.id}` });
+    }
   }
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 }
@@ -199,6 +232,7 @@ ${alternates}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="${esc(site.name)} — ${esc(t.ui.nav.insights)}" href="${ROUTES.insights[lang]}feed.xml">
 ${(page.preloads || []).join('\n')}
 <link rel="stylesheet" href="${ctx.asset('css/main.css')}">
 <script>${BOOT}</script>

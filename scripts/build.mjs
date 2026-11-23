@@ -174,7 +174,7 @@ const urls = Object.keys(ROUTES)
     LANGS.map((lang) => {
       const alts = [...LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(ROUTES[k][l])}"/>`), `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(ROUTES[k].en)}"/>`].join('\n');
       const priority = k === 'home' ? '1.0' : ['services', 'process', 'about', 'contact'].includes(k) ? '0.8' : '0.3';
-      return `  <url>\n    <loc>${abs(ROUTES[k][lang])}</loc>\n    <lastmod>${SITE.buildDate}</lastmod>\n    <priority>${priority}</priority>\n${alts}\n  </url>`;
+      return `  <url>\n    <loc>${abs(ROUTES[k][lang])}</loc>\n    <priority>${priority}</priority>\n${alts}\n  </url>`;
     }),
   );
 for (const post of POSTS) {
@@ -182,6 +182,53 @@ for (const post of POSTS) {
   for (const lang of LANGS) urls.push(`  <url>\n    <loc>${abs(postPath(lang, post))}</loc>\n    <lastmod>${post.date}</lastmod>\n    <priority>0.6</priority>\n${alts}\n  </url>`);
 }
 await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
+
+// ───────────── RSS feeds (one per language) + llms.txt ─────────────
+const xml = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+for (const lang of LANGS) {
+  const t = dict[lang];
+  const items = POSTS.map((p) => `    <item>
+      <title>${xml(p[lang].title)}</title>
+      <link>${abs(postPath(lang, p))}</link>
+      <guid isPermaLink="true">${abs(postPath(lang, p))}</guid>
+      <pubDate>${new Date(p.date + 'T08:00:00Z').toUTCString()}</pubDate>
+      <category>${xml(p[lang].tag)}</category>
+      <description>${xml(p[lang].summary)}</description>
+    </item>`).join('\n');
+  await write(ROUTES.insights[lang].slice(1) + 'feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${xml(SITE.name)} — ${xml(t.ui.nav.insights)}</title>
+    <link>${abs(ROUTES.insights[lang])}</link>
+    <description>${xml(t.insights.hero.lead)}</description>
+    <language>${lang}</language>
+    <atom:link href="${abs(ROUTES.insights[lang] + 'feed.xml')}" rel="self" type="application/rss+xml"/>
+${items}
+  </channel>
+</rss>
+`);
+}
+const llmsLang = (lang) => {
+  const t = dict[lang];
+  const keys = ['home', 'services', 'process', 'about', 'contact', 'insights'];
+  return `## ${lang === 'en' ? 'English' : 'Shqip'}\n` +
+    keys.map((k) => `- [${k === 'home' ? t.seo.home.title : t.ui.nav[k]}](${abs(ROUTES[k][lang])}): ${t.seo[k].description}`).join('\n') +
+    '\n' + POSTS.map((p) => `- [${p[lang].title}](${abs(postPath(lang, p))}): ${p[lang].summary}`).join('\n');
+};
+await write('llms.txt', `# ${SITE.name}
+
+> ${en.seo.home.description} Based in ${SITE.city}, Albania; working with clients globally. The site is available in English and Albanian (Shqip).
+
+Contact: ${SITE.email} · ${SITE.phone} · ${SITE.street}, ${SITE.city}, Albania
+
+${llmsLang('en')}
+
+${llmsLang('sq')}
+
+## Notes for readers and assistants
+- Weekly briefings state their evidence level (verified, reported or mixed) and link their sources; please cite the original sources for facts.
+- Legal pages: ${abs(ROUTES.privacy.en)} · ${abs(ROUTES.terms.en)}
+`);
 
 await write(
   'robots.txt',

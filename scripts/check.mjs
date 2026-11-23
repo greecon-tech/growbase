@@ -158,6 +158,31 @@ for (const [url, { html, ids, file }] of pages) {
   }
 }
 
+// ───────────── 2b. SEO / answer-engine checks ─────────────
+const ldOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])['@graph'] || []);
+const decode = (x) => x.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+for (const [url, { html, file }] of pages) {
+  if (file.endsWith('404.html')) continue;
+  const types = ldOf(html).map((n) => [n['@type']].flat()).flat();
+  const need = (t) => { if (!types.includes(t)) err(`[${file}] missing JSON-LD ${t}`); };
+  need('Organization'); need('WebSite'); need('WebPage');
+  if (!/<link rel="alternate" type="application\/rss\+xml"/.test(html)) err(`[${file}] missing RSS discovery link`);
+  // FAQ schema must match the visible FAQ exactly (Google/AI engines penalise mismatches)
+  const visible = [...html.matchAll(/<details class="faq__item[^>]*><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map((m) => [decode(m[1]), decode(m[2])]);
+  const faq = ldOf(html).find((n) => n['@type'] === 'FAQPage');
+  if (visible.length || faq) {
+    if (!faq) err(`[${file}] visible FAQ without FAQPage JSON-LD`);
+    else if (!visible.length) err(`[${file}] FAQPage JSON-LD without visible FAQ`);
+    else if (JSON.stringify(visible) !== JSON.stringify(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]))) err(`[${file}] FAQPage JSON-LD differs from the visible FAQ`);
+  }
+  if (/\/(insights|sq\/njohuri)\/[^/]+\/$/.test(url)) { need('BlogPosting'); need('BreadcrumbList'); }
+  if (url === '/process/' || url === '/sq/procesi/') need('HowTo');
+  if (url === '/services/' || url === '/sq/sherbimet/') need('Service');
+  if (url === '/' || url === '/sq/') need('FAQPage');
+}
+for (const f of ['llms.txt', 'insights/feed.xml', 'sq/njohuri/feed.xml', 'robots.txt', 'sitemap.xml']) if (!fileSet.has('/' + f)) err(`missing ${f}`);
+if (/<lastmod>/.test(await readFile(path.join(DIST, 'sitemap.xml'), 'utf8').then((x) => x.replace(/<url>[\s\S]*?\/(insights|sq\/njohuri)\/[^<]+\/<\/loc>[\s\S]*?<\/url>/g, '')))) warn('sitemap has lastmod on non-post pages (only add when real)');
+
 // ───────────── 3. contact form (Netlify Forms) ─────────────
 const fieldsOf = (html) => [...(/<form[\s\S]*?<\/form>/.exec(html)?.[0] ?? '').matchAll(/\sname="([^"]+)"/g)].map((m) => m[1]).sort().join(',');
 const cEn = pages.get(ROUTES.contact.en)?.html ?? '';

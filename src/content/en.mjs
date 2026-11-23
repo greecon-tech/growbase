@@ -35,9 +35,9 @@ export default {
 
   seo: {
     home: {
-      title: 'Grow Base — Boutique Marketing Studio in Tirana',
+      title: 'Grow Base — Boutique Marketing Agency in Tirana, Albania',
       description:
-        'Grow Base is a boutique marketing studio in Tirana helping businesses clarify their message, scale campaigns, and turn attention into measurable results.',
+        'Grow Base is a boutique marketing agency in Tirana, Albania: brand identity, Google, Meta, TikTok and LinkedIn ads, websites and CRM, with measurable results.',
     },
     services: {
       title: 'Services — Brand, Advertising, Web & CRM | Grow Base',
@@ -431,6 +431,35 @@ export default {
     title: 'This page has set *sail.*',
     p: 'We couldn’t find the page you were looking for. It may have moved, or the link may be mistyped.',
     back: 'Back to home',
+  },
+
+  faq: {
+    title: 'Questions, answered',
+    home: [
+      { q: 'What does Grow Base do?', a: 'Grow Base is a boutique marketing studio in Tirana, Albania. We help businesses clarify their message, scale campaigns and convert attention into measurable results through brand identity, advertising, websites and content, and CRM and automation.' },
+      { q: 'Which advertising platforms do you work with?', a: 'We design advertising campaigns on platforms like Google, Meta, TikTok and LinkedIn, combining creativity with precise performance data.' },
+      { q: 'How does a project with Grow Base work?', a: 'Every project follows four phases: Discover, Design, Deliver and Evolve. We start with a fast discovery phase to understand your audience, goals and data, then design, launch, measure and refine, with progress shared every week.' },
+      { q: 'Do you work with clients outside Albania?', a: 'Yes. We are based in Tirana and work with clients globally.' },
+      { q: 'Who will work on my project?', a: 'A small team of senior professionals across branding, design, advertising and web development, without complicated hierarchies or noisy processes.' },
+      { q: 'How do I get started?', a: 'Send us a short message with your website and goals through the contact page or at info@growbase.agency. We respond with personalized insights and a clear plan forward.' },
+    ],
+    services: [
+      { q: 'What is included in brand identity?', a: 'Market and competitor positioning, brand voice and messaging, visual identity and guidelines, and content direction.' },
+      { q: 'Can you run advertising for an online shop?', a: 'Yes. We build high-performing ad systems for e-commerce on Google, Meta, TikTok and LinkedIn, with tracking, reporting and weekly optimization.' },
+      { q: 'Do you build websites and landing pages?', a: 'Yes. We create websites and landing pages with a clear structure, fast pages, a conversion-focused layout and an analytics-ready setup.' },
+      { q: 'What do CRM and automation involve?', a: 'CRM setup and structure, marketing automation, lead nurturing flows and B2B pipeline reporting.' },
+    ],
+    process: [
+      { q: 'What happens in the discovery phase?', a: 'We take a deep look at your business, audience and current performance: we analyze your data, review your content and study your competitors to uncover what truly drives results and what is holding you back.' },
+      { q: 'How often will I see progress?', a: 'Every week. We ship small improvements weekly, measure everything that matters and communicate openly, so you always know where you stand.' },
+      { q: 'What happens after launch?', a: 'Growth does not stop at launch. We track performance across platforms, identify new opportunities and adapt strategies as your business evolves.' },
+    ],
+    contact: [
+      { q: 'What should I include in my message?', a: 'Your website and your goals. That is enough for us to prepare personalized insights.' },
+      { q: 'What happens after I send the form?', a: 'We review your website and goals and respond with personalized insights and a clear plan forward.' },
+      { q: 'Where is Grow Base located?', a: 'Bulevardi Dëshmorët e Kombit, Tirana, Albania. We work with clients globally.' },
+      { q: 'How is my data used?', a: 'Only to reply to your enquiry, as described in our Privacy Policy. There are no advertising trackers on this website.' },
+    ],
   },
 
   legal: {

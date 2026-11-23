@@ -158,9 +158,25 @@ ${ctaBand(ctx, L.cta)}`;
     path: alts[ctx.lang],
     alts,
     crumb: c.title,
-    article: { date: p.date, headline: c.title },
+    article: { date: p.date, headline: c.title, sources: p.sources, tag: c.tag },
     parent: { name: ctx.t.ui.nav.insights, path: ROUTES.insights[ctx.lang] },
   };
+}
+
+
+// ───────────── FAQ (visible text and FAQPage JSON-LD are generated from the same data) ─────────────
+function faqSection(ctx, key, tone = 's-parch') {
+  const items = ctx.t.faq[key];
+  const html = `
+<section class="section ${tone} faq" aria-labelledby="faq-title-${key}">
+  <div class="wrap wrap--narrow">
+    <h2 id="faq-title-${key}" class="display display--sm reveal">${esc(ctx.t.faq.title)}</h2>
+    <div class="faq__list">
+      ${items.map((x) => `<details class="faq__item reveal"><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('')}
+    </div>
+  </div>
+</section>`;
+  return { html, items };
 }
 
 // ───────────── home ─────────────
@@ -170,6 +186,7 @@ export function home(ctx) {
   const heroSizes = '100vw';
   const marqueeItems = c.marquee.map((x) => `<span class="marquee__item">${esc(x)}</span>`).join('').repeat(3);
   const svcAnchors = ctx.t.services.items.map((i) => i.id);
+  const faq = faqSection(ctx, 'home');
 
   const body = `
 <section class="hero s-dark" aria-labelledby="hero-title">
@@ -290,10 +307,12 @@ export function home(ctx) {
   <span class="sr">${esc(c.philosophy.art.alt)}</span>
 </section>
 
+${faq.html}
 ${ctaBand(ctx, c.cta)}`;
 
   return {
     key: 'home',
+    faq: faq.items,
     bodyClass: 'page-home',
     body,
     preloads: [preloadArt(ctx, 'lorrain-wide', heroSizes)],
@@ -304,6 +323,7 @@ ${ctaBand(ctx, c.cta)}`;
 export function services(ctx) {
   const c = ctx.t.services;
   const platforms = ctx.t.home.services.items[1].tags;
+  const faq = faqSection(ctx, 'services');
   const blocks = c.items
     .map(
       (s, i) => `
@@ -327,6 +347,7 @@ export function services(ctx) {
   const body = `
 ${pageHero(ctx, c.hero)}
 ${blocks}
+${faq.html}
 <section class="section s-ink closing" aria-labelledby="closing-title">
   <div class="wrap wrap--narrow closing__in">
     <h2 id="closing-title" class="display display--md reveal">${esc(c.closing.title)}</h2>
@@ -334,12 +355,13 @@ ${blocks}
   </div>
 </section>
 ${ctaBand(ctx, c.cta)}`;
-  return { key: 'services', bodyClass: 'page-services', body, crumb: ctx.t.ui.nav.services };
+  return { key: 'services', bodyClass: 'page-services', body, crumb: ctx.t.ui.nav.services, faq: faq.items, services: c.items.map((i) => ({ name: i.t, description: i.p[0], id: i.id })) };
 }
 
 // ───────────── process ─────────────
 export function processPage(ctx) {
   const c = ctx.t.process;
+  const faq = faqSection(ctx, 'process');
   const steps = c.steps
     .map(
       (s, i) => `
@@ -360,6 +382,7 @@ export function processPage(ctx) {
   const body = `
 ${pageHero(ctx, c.hero)}
 ${steps}
+${faq.html}
 <section class="section s-cream" aria-labelledby="rhythm-title">
   <div class="wrap">
     ${sectionHead(ctx, { id: 'rhythm-title', eyebrow: c.rhythm.eyebrow, title: c.rhythm.title })}
@@ -369,7 +392,7 @@ ${steps}
   </div>
 </section>
 ${ctaBand(ctx, c.cta)}`;
-  return { key: 'process', bodyClass: 'page-process', body, crumb: ctx.t.ui.nav.process };
+  return { key: 'process', bodyClass: 'page-process', body, crumb: ctx.t.ui.nav.process, faq: faq.items, howto: { name: c.hero.title.replace(/\*/g, ''), steps: c.steps.map((x) => ({ name: x.t, text: x.p.join(' ') })) } };
 }
 
 // ───────────── about ─────────────
@@ -448,6 +471,7 @@ export function contact(ctx) {
   const d = c.details;
   const f = c.form;
   const thanks = ctx.href('thanks');
+  const faq = faqSection(ctx, 'contact', 's-cream');
   const body = `
 ${pageHero(ctx, c.hero)}
 <section class="section s-parch contact" aria-labelledby="form-title">
@@ -508,8 +532,9 @@ ${pageHero(ctx, c.hero)}
       </div>
     </div>
   </div>
-</section>`;
-  return { key: 'contact', bodyClass: 'page-contact', body, crumb: ctx.t.ui.nav.contact };
+</section>
+${faq.html}`;
+  return { key: 'contact', bodyClass: 'page-contact', body, crumb: ctx.t.ui.nav.contact, faq: faq.items };
 }
 
 // ───────────── legal (privacy / cookies / terms) ─────────────

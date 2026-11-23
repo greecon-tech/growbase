@@ -49,6 +49,15 @@ npm test         # build + quality gate
 
 Briefings live in `src/content/posts.mjs`. Each week: research from primary sources first (platform help centres, regulators), then press; copy the newest block, put the new one **first**, fill both `en` and `sq`, give it a `confidence.level` (`verified` / `reported` / `mixed`) with an honest note, and list the sources. The build creates both language pages, the Insights list, the home teaser, the sitemap entries and structured data, and the gate fails if English and Albanian differ or a post has no https sources.
 
+### SEO and answer-engine (AEO) setup
+
+* Per-page title, description, canonical, `hreflang` (en, sq, x-default), Open Graph/Twitter cards, `robots`, sitemap (with `lastmod` only where real) and one RSS feed per language (`/insights/feed.xml`, `/sq/njohuri/feed.xml`).
+* Structured data (JSON-LD): Organization/ProfessionalService (contact, languages, offer catalog), WebSite, WebPage, BreadcrumbList, **FAQPage** (generated from the same data as the visible FAQ, and the gate fails if they differ), **HowTo** (process), **Service** (services), **BlogPosting** with cited sources and speakable parts (briefings).
+* Direct, quotable answers: each page leads with a plain-language summary, FAQs answer real questions in full sentences, and every briefing states its evidence level and sources.
+* `/llms.txt` summarises the site for AI assistants. It is a young, unofficial convention: harmless, but no ranking guarantee. Google has limited FAQ rich results to a few site types, so the FAQ markup mainly helps other search and answer engines understand the page; don't expect special snippets.
+* Keyword choices: titles say "marketing agency / agjenci marketingu" because that is what people search; on-page copy keeps your own wording.
+* After launch: add the site in Google Search Console and Bing Webmaster Tools, submit `sitemap.xml`, and verify the Albanian pages show under the Albanian version in "International targeting" reports.
+
 ### What the quality gate checks (`scripts/check.mjs`)
 
 EN/SQ translation parity · one `<h1>` per page · title/description lengths · every image has `alt` + dimensions ·

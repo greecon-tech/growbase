@@ -36,9 +36,9 @@ export default {
 
   seo: {
     home: {
-      title: 'Grow Base — Studio marketingu butik në Tiranë',
+      title: 'Grow Base — Agjenci marketingu butik në Tiranë, Shqipëri',
       description:
-        'Studio marketingu butik në Tiranë që ndihmon bizneset të qartësojnë mesazhin, të shkallëzojnë fushatat dhe ta kthejnë vëmendjen në rezultate të matshme.',
+        'Agjenci marketingu butik në Tiranë: identitet marke, reklamim në Google, Meta, TikTok dhe LinkedIn, faqe interneti dhe CRM, me rezultate të matshme.',
     },
     services: {
       title: 'Shërbimet — Marka, Reklamim, Web dhe CRM | Grow Base',
@@ -432,6 +432,35 @@ export default {
     title: 'Kjo faqe ka *lundruar larg.*',
     p: 'Nuk e gjetëm faqen që kërkonit. Mund të jetë zhvendosur, ose lidhja mund të ketë një gabim shkrimi.',
     back: 'Kthehu te kryefaqja',
+  },
+
+  faq: {
+    title: 'Pyetje, me përgjigje',
+    home: [
+      { q: 'Çfarë bën Grow Base?', a: 'Grow Base është një studio marketingu butik në Tiranë, Shqipëri. Ndihmojmë bizneset të qartësojnë mesazhin, të shkallëzojnë fushatat dhe ta kthejnë vëmendjen në rezultate të matshme, përmes identitetit të markës, reklamimit, faqeve të internetit dhe përmbajtjes, si dhe CRM e automatizimit.' },
+      { q: 'Me cilat platforma reklamimi punoni?', a: 'Dizajnojmë fushata reklamuese në platforma si Google, Meta, TikTok dhe LinkedIn, duke bashkuar kreativitetin me të dhëna të sakta performance.' },
+      { q: 'Si funksionon një projekt me Grow Base?', a: 'Çdo projekt ndjek katër faza: Zbulim, Dizajn, Realizim dhe Evolucion. Fillojmë me një fazë të shpejtë zbulimi për të kuptuar audiencën, objektivat dhe të dhënat tuaja, pastaj dizajnojmë, nisim, masim dhe përmirësojmë, me progres të ndarë çdo javë.' },
+      { q: 'A punoni me klientë jashtë Shqipërisë?', a: 'Po. Jemi me qendër në Tiranë dhe punojmë me klientë në të gjithë botën.' },
+      { q: 'Kush do të punojë në projektin tim?', a: 'Një ekip i vogël profesionistësh me përvojë në markë, dizajn, reklamim dhe zhvillim web, pa hierarki të ndërlikuara apo procese të zhurmshme.' },
+      { q: 'Si ta nis?', a: 'Na dërgoni një mesazh të shkurtër me faqen tuaj dhe objektivat përmes faqes së kontaktit ose te info@growbase.agency. Do t’ju përgjigjemi me vlerësime të personalizuara dhe një plan të qartë.' },
+    ],
+    services: [
+      { q: 'Çfarë përfshihet te identiteti i markës?', a: 'Pozicionimi në treg dhe ndaj konkurrentëve, zëri i markës dhe mesazhi, identiteti vizual dhe udhëzuesit, si dhe drejtimi i përmbajtjes.' },
+      { q: 'A mund të menaxhoni reklamimin për një dyqan online?', a: 'Po. Ndërtojmë sisteme reklamimi me performancë të lartë për tregtinë elektronike në Google, Meta, TikTok dhe LinkedIn, me matje, raportim dhe optimizim javor.' },
+      { q: 'A ndërtoni faqe interneti dhe landing page?', a: 'Po. Krijojmë faqe interneti dhe landing page me strukturë të qartë, faqe të shpejta, ndërtim të fokusuar te konvertimi dhe konfigurim të gatshëm për analitikë.' },
+      { q: 'Çfarë përfshijnë CRM dhe automatizimi?', a: 'Konfigurimin dhe strukturën e CRM-së, automatizim marketingu, rrjedha për kultivimin e lead-eve dhe raportim për pipeline-in B2B.' },
+    ],
+    process: [
+      { q: 'Çfarë ndodh në fazën e zbulimit?', a: 'Shohim thellë biznesin, audiencën dhe performancën aktuale: analizojmë të dhënat tuaja, shqyrtojmë përmbajtjen dhe studiojmë konkurrentët për të zbuluar çfarë sjell vërtet rezultate dhe çfarë ju ngadalëson.' },
+      { q: 'Sa shpesh e shoh progresin?', a: 'Çdo javë. Sjellim përmirësime të vogla javore, masim gjithçka që ka rëndësi dhe komunikojmë hapur, që ta dini gjithmonë ku qëndroni.' },
+      { q: 'Çfarë ndodh pas nisjes?', a: 'Rritja nuk ndalet me nisjen. Ndjekim performancën nëpër platforma, identifikojmë mundësi të reja dhe përshtatim strategjitë ndërsa biznesi juaj evoluon.' },
+    ],
+    contact: [
+      { q: 'Çfarë duhet të përfshij në mesazh?', a: 'Faqen tuaj të internetit dhe objektivat. Kjo mjafton që të përgatisim vlerësime të personalizuara.' },
+      { q: 'Çfarë ndodh pasi e dërgoj formularin?', a: 'Shqyrtojmë faqen dhe objektivat tuaja dhe ju përgjigjemi me vlerësime të personalizuara dhe një plan të qartë.' },
+      { q: 'Ku ndodhet Grow Base?', a: 'Bulevardi Dëshmorët e Kombit, Tiranë, Shqipëri. Punojmë me klientë në të gjithë botën.' },
+      { q: 'Si përdoren të dhënat e mia?', a: 'Vetëm për t’iu përgjigjur kërkesës suaj, siç përshkruhet në Politikën e Privatësisë. Kjo faqe nuk ka gjurmues reklamash.' },
+    ],
   },
 
   legal: {
