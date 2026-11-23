@@ -9,6 +9,7 @@ import en from '../src/content/en.mjs';
 import sq from '../src/content/sq.mjs';
 import { ROUTES, NOINDEX, LANGS } from '../src/site.mjs';
 import { BOOT } from '../src/layout.mjs';
+import { POSTS } from '../src/content/posts.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -46,6 +47,16 @@ function compare(a, b, p = '') {
   }
 }
 compare(en, sq);
+POSTS.forEach((p, i) => {
+  compare(p.en, p.sq, `posts[${i}]`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date)) err(`posts[${i}]: bad date "${p.date}"`);
+  if (!p.sources?.length || p.sources.some((x) => !/^https:\/\//.test(x.u))) err(`posts[${i}]: every post needs https sources`);
+  for (const l of ['en', 'sq']) {
+    if (!['verified', 'reported', 'mixed'].includes(p[l].confidence?.level)) err(`posts[${i}].${l}: confidence.level must be verified|reported|mixed`);
+    if (p[l].scenarios.length < 3) warn(`posts[${i}].${l}: fewer than 3 scenarios`);
+  }
+});
+if (new Set(POSTS.map((p) => p.en.slug)).size !== POSTS.length) err('posts: duplicate English slugs');
 
 // ───────────── 2. built HTML ─────────────
 async function walk(dir) {
@@ -207,6 +218,11 @@ const PAIRS = [
   ['placeholder on field', '#6b6256', '#fffdf8', 4.5],
   ['form field border on white (WCAG 1.4.11)', '#857d71', '#ffffff', 3],
   ['form field border on form card (WCAG 1.4.11)', '#857d71', '#fbf9f4', 3],
+  ['badge verified', '#f2ede4', '#2f4a36', 4.5],
+  ['badge reported', '#f2ede4', '#8a4f0a', 4.5],
+  ['badge mixed', '#f2ede4', '#4a443d', 4.5],
+  ['muted-light on post card', '#5b5348', '#fbf9f4', 4.5],
+  ['copper-deep numerals on post card (large)', '#a85f15', '#fbf9f4', 3],
   ['copper-deep numerals on parchment (large)', '#a85f15', '#e8dcc8', 3],
   ['copper-deep numerals on cream (large)', '#a85f15', '#f2ede4', 3],
   ['copper on charcoal (large/decorative only)', '#c97a2a', '#3a3530', 3],

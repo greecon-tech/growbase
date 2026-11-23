@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { SITE, LANGS, ROUTES, NOINDEX } from '../src/site.mjs';
 import en from '../src/content/en.mjs';
 import sq from '../src/content/sq.mjs';
-import { PAGES, notFound } from '../src/pages.mjs';
+import { PAGES, notFound, postPage, postPath } from '../src/pages.mjs';
+import { POSTS } from '../src/content/posts.mjs';
 import { renderDocument, BOOT } from '../src/layout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -128,7 +129,7 @@ await write(jsName, js);
 
 // ───────────── pages ─────────────
 const abs = (p) => SITE.url + p;
-const altPath = (page, lang) => (page.key === 'notfound' ? ROUTES.home[lang] : ROUTES[page.key]?.[lang] ?? ROUTES.home[lang]);
+const altPath = (page, lang) => page.alts?.[lang] ?? (page.key === 'notfound' ? ROUTES.home[lang] : ROUTES[page.key]?.[lang] ?? ROUTES.home[lang]);
 
 let pageCount = 0;
 for (const lang of LANGS) {
@@ -147,9 +148,9 @@ for (const lang of LANGS) {
   const render = async (key, builder, outPath, urlPath) => {
     const page = builder(ctx);
     const seo = t.seo[key] || { title: `${t.notFound.eyebrow} | Grow Base`, description: t.notFound.p };
-    page.title = seo.title;
-    page.description = seo.description;
-    page.path = urlPath;
+    page.title ??= seo.title;
+    page.description ??= seo.description;
+    page.path ??= urlPath;
     await write(outPath, renderDocument(ctx, page));
     pageCount++;
   };
@@ -157,6 +158,10 @@ for (const lang of LANGS) {
   for (const [key, builder] of Object.entries(PAGES)) {
     const urlPath = ROUTES[key][lang];
     await render(key, builder, path.posix.join(urlPath.slice(1), 'index.html'), urlPath);
+  }
+  for (const post of POSTS) {
+    const urlPath = postPath(lang, post);
+    await render('post', (c) => postPage(c, post), path.posix.join(urlPath.slice(1), 'index.html'), urlPath);
   }
   // Language-specific 404 pages (served via _redirects for /sq/*)
   await render('notfound', notFound, lang === 'en' ? '404.html' : 'sq/404.html', lang === 'en' ? '/404.html' : '/sq/404.html');
@@ -172,6 +177,10 @@ const urls = Object.keys(ROUTES)
       return `  <url>\n    <loc>${abs(ROUTES[k][lang])}</loc>\n    <lastmod>${SITE.buildDate}</lastmod>\n    <priority>${priority}</priority>\n${alts}\n  </url>`;
     }),
   );
+for (const post of POSTS) {
+  const alts = [...LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(postPath(l, post))}"/>`), `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(postPath('en', post))}"/>`].join('\n');
+  for (const lang of LANGS) urls.push(`  <url>\n    <loc>${abs(postPath(lang, post))}</loc>\n    <lastmod>${post.date}</lastmod>\n    <priority>0.6</priority>\n${alts}\n  </url>`);
+}
 await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 
 await write(

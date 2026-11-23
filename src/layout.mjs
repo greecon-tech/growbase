@@ -53,12 +53,27 @@ function jsonLd(ctx, page) {
     },
   ];
   if (page.key !== 'home' && page.key !== 'notfound') {
+    const crumbs = [{ name: ctx.t.ui.breadcrumbHome, path: ROUTES.home[lang] }];
+    if (page.parent) crumbs.push(page.parent);
+    crumbs.push({ name: plain(page.crumb || page.title), path: page.path });
     graph.push({
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: ctx.t.ui.breadcrumbHome, item: ctx.abs(ROUTES.home[lang]) },
-        { '@type': 'ListItem', position: 2, name: plain(page.crumb || page.title), item: pageUrl },
-      ],
+      itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: ctx.abs(c.path) })),
+    });
+  }
+  if (page.article) {
+    graph.push({
+      '@type': 'BlogPosting',
+      '@id': `${pageUrl}#article`,
+      headline: page.article.headline,
+      description: page.description,
+      datePublished: page.article.date,
+      dateModified: page.article.date,
+      inLanguage: lang,
+      mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+      author: { '@id': orgId },
+      publisher: { '@id': orgId },
+      image: `${site.url}/og/og-${lang}.jpg`,
     });
   }
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });

@@ -1,5 +1,6 @@
 import { esc, md, plain, icon, picture, preloadArt, logoSvg } from './lib.mjs';
-import { SITE } from './site.mjs';
+import { SITE, ROUTES } from './site.mjs';
+import { POSTS } from './content/posts.mjs';
 
 // ───────────── small building blocks ─────────────
 const eyebrow = (text, cls = '') => `<p class="eyebrow ${cls}">${esc(text)}</p>`;
@@ -42,6 +43,125 @@ const sectionHead = (ctx, { id, eyebrow: eb, title, intro }, cls = '') => `
   <h2 id="${id}" class="display display--sm reveal d1">${md(title, ctx)}</h2>
   ${intro ? `<p class="lead reveal d2">${md(intro, ctx)}</p>` : ''}
 </header>`;
+
+
+// ───────────── weekly briefings ─────────────
+export const postPath = (lang, p) => ROUTES.insights[lang] + p[lang].slug + '/';
+const fmtDate = (lang, iso) =>
+  new Date(iso + 'T12:00:00Z').toLocaleDateString(lang === 'sq' ? 'sq-AL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const isoWeek = (iso) => {
+  const d = new Date(iso + 'T12:00:00Z');
+  const day = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - day);
+  return Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86400000 + 1) / 7);
+};
+
+function postCard(ctx, p, i = 0) {
+  const c = p[ctx.lang];
+  const L = ctx.t.insights;
+  return `<li><a class="post-card reveal d${i}" href="${postPath(ctx.lang, p)}">
+    <span class="post-card__meta"><span class="post-card__tag">${esc(c.tag)}</span><time datetime="${p.date}">${esc(fmtDate(ctx.lang, p.date))}</time></span>
+    <h3 class="post-card__t">${esc(c.title)}</h3>
+    <p class="post-card__p">${esc(c.summary)}</p>
+    <span class="post-card__foot"><span class="badge badge--${c.confidence.level}">${esc(L.confidence[c.confidence.level])}</span><span>${p.minutes} ${esc(L.minutes)}</span><span class="post-card__go" aria-hidden="true">${icon('arrow')}</span></span>
+  </a></li>`;
+}
+
+export function insights(ctx) {
+  const c = ctx.t.insights;
+  const body = `
+${pageHero(ctx, c.hero)}
+<section class="section s-cream" aria-labelledby="method-title">
+  <div class="wrap">
+    <h2 id="method-title" class="display display--sm reveal">${esc(c.method.title)}</h2>
+    <ul class="trio">
+      ${c.method.items.map((r, i) => `<li class="reveal d${i}"><span class="trio__n" aria-hidden="true">${['I', 'II', 'III'][i]}</span><h3>${esc(r.t)}</h3><p>${esc(r.p)}</p></li>`).join('')}
+    </ul>
+  </div>
+</section>
+<section class="section s-parch" aria-labelledby="list-title">
+  <div class="wrap">
+    <header class="section-head">
+      ${eyebrow(c.updated, 'reveal')}
+      <h2 id="list-title" class="display display--sm reveal d1">${esc(c.listTitle)}</h2>
+    </header>
+    <ul class="post-list">${POSTS.map((p, i) => postCard(ctx, p, i)).join('')}</ul>
+  </div>
+</section>
+${ctaBand(ctx, c.cta)}`;
+  return { key: 'insights', bodyClass: 'page-insights', body, crumb: ctx.t.ui.nav.insights };
+}
+
+export function postPage(ctx, p) {
+  const c = p[ctx.lang];
+  const L = ctx.t.insights;
+  const alts = { en: postPath('en', p), sq: postPath('sq', p) };
+  const body = `
+<section class="page-hero s-dark" aria-labelledby="page-title">
+  <div class="page-hero__art" aria-hidden="true"><span class="arc arc--1"></span><span class="arc arc--2"></span><span class="arc arc--3"></span></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">${esc(c.tag)} · <time datetime="${p.date}">${esc(L.week)} ${isoWeek(p.date)} · ${esc(fmtDate(ctx.lang, p.date))}</time></p>
+    <h1 id="page-title" class="display display--md reveal d1">${esc(c.title)}</h1>
+    <p class="lead reveal d2">${esc(c.summary)}</p>
+  </div>
+</section>
+<article class="section s-cream article">
+  <div class="wrap article__grid">
+    <aside class="article__side reveal">
+      <p class="article__k">${esc(L.evidence)}</p>
+      <span class="badge badge--${c.confidence.level}">${esc(L.confidence[c.confidence.level])}</span>
+      <p class="article__note">${esc(c.confidence.note)}</p>
+      <p class="article__k">${p.minutes} ${esc(L.minutes)}</p>
+      <p class="article__back"><a href="${ctx.href('insights')}">← ${esc(L.back)}</a></p>
+    </aside>
+    <div class="article__body">
+      <section aria-labelledby="changed-title">
+        <h2 id="changed-title">${esc(L.changed)}</h2>
+        <ul class="article__list">${c.changed.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      </section>
+      <section aria-labelledby="scen-title">
+        <h2 id="scen-title">${esc(L.scenariosTitle)}</h2>
+        <p class="article__intro">${esc(c.scenariosIntro)}</p>
+        <div class="scenarios">
+          ${c.scenarios
+            .map(
+              (sc, i) => `<section class="scenario" aria-labelledby="sc-${i}">
+            <span class="scenario__n" aria-hidden="true">${['I', 'II', 'III'][i]}</span>
+            <h3 id="sc-${i}">${esc(sc.t)}</h3>
+            <p class="scenario__k">${esc(L.situation)}</p>
+            <p>${esc(sc.situation)}</p>
+            <p class="scenario__k">${esc(L.plan)}</p>
+            <ol>${sc.plan.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+          </section>`,
+            )
+            .join('')}
+        </div>
+      </section>
+      <section class="callout" aria-labelledby="bottom-title">
+        <h2 id="bottom-title">${esc(L.bottom)}</h2>
+        <p>${esc(c.bottom)}</p>
+      </section>
+      <section aria-labelledby="src-title" class="sources">
+        <h2 id="src-title">${esc(L.sources)}</h2>
+        <ol>${p.sources.map((x) => `<li><a href="${x.u}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a></li>`).join('')}</ol>
+      </section>
+    </div>
+  </div>
+</article>
+${ctaBand(ctx, L.cta)}`;
+  return {
+    key: 'post',
+    bodyClass: 'page-post',
+    body,
+    title: `${c.title} | Grow Base`,
+    description: c.summary.split(/(?<=[.!?])\s/)[0],
+    path: alts[ctx.lang],
+    alts,
+    crumb: c.title,
+    article: { date: p.date, headline: c.title },
+    parent: { name: ctx.t.ui.nav.insights, path: ROUTES.insights[ctx.lang] },
+  };
+}
 
 // ───────────── home ─────────────
 export function home(ctx) {
@@ -141,6 +261,14 @@ export function home(ctx) {
     </ol>
     <p class="outro reveal">${md(c.process.outro, ctx)}</p>
     <p class="section-link reveal">${linkArrow(ctx.href('process'), c.process.link)}</p>
+  </div>
+</section>
+
+<section id="insights" class="section s-parch" aria-labelledby="insights-title">
+  <div class="wrap">
+    ${sectionHead(ctx, { id: 'insights-title', eyebrow: c.insights.eyebrow, title: c.insights.title, intro: c.insights.intro })}
+    <ul class="post-list">${POSTS.slice(0, 3).map((p, i) => postCard(ctx, p, i)).join('')}</ul>
+    <p class="section-link reveal">${linkArrow(ctx.href('insights'), c.insights.link)}</p>
   </div>
 </section>
 
@@ -450,6 +578,7 @@ export function notFound(ctx) {
 
 export const PAGES = {
   home,
+  insights,
   services,
   process: processPage,
   about,

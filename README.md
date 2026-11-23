@@ -45,6 +45,10 @@ npm run dev      # build + preview at http://localhost:4173
 npm test         # build + quality gate
 ```
 
+### Publishing the weekly briefing
+
+Briefings live in `src/content/posts.mjs`. Each week: research from primary sources first (platform help centres, regulators), then press; copy the newest block, put the new one **first**, fill both `en` and `sq`, give it a `confidence.level` (`verified` / `reported` / `mixed`) with an honest note, and list the sources. The build creates both language pages, the Insights list, the home teaser, the sitemap entries and structured data, and the gate fails if English and Albanian differ or a post has no https sources.
+
 ### What the quality gate checks (`scripts/check.mjs`)
 
 EN/SQ translation parity · one `<h1>` per page · title/description lengths · every image has `alt` + dimensions ·

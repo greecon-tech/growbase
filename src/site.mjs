@@ -30,6 +30,7 @@ export const ROUTES = {
   home: { en: '/', sq: '/sq/' },
   services: { en: '/services/', sq: '/sq/sherbimet/' },
   process: { en: '/process/', sq: '/sq/procesi/' },
+  insights: { en: '/insights/', sq: '/sq/njohuri/' },
   about: { en: '/about/', sq: '/sq/rreth-nesh/' },
   contact: { en: '/contact/', sq: '/sq/kontakt/' },
   privacy: { en: '/privacy/', sq: '/sq/privatesia/' },
@@ -41,5 +42,5 @@ export const ROUTES = {
 // Pages that should not be indexed or listed in the sitemap.
 export const NOINDEX = new Set(['thanks']);
 
-export const NAV = ['services', 'process', 'about', 'contact'];
+export const NAV = ['services', 'process', 'insights', 'about', 'contact'];
 export const LEGAL = ['privacy', 'cookies', 'terms'];

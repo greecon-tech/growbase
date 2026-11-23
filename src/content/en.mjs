@@ -19,7 +19,7 @@ export default {
     switchTo: 'Shqip',
     switchToLabel: 'Shiko këtë faqe në shqip',
     cta: 'Start a project',
-    nav: { services: 'Services', process: 'Process', about: 'About', contact: 'Contact' },
+    nav: { services: 'Services', process: 'Process', insights: 'Insights', about: 'About', contact: 'Contact' },
     breadcrumbHome: 'Home',
     footer: {
       tagline: 'A boutique marketing studio. Strategy, creativity, and calm execution.',
@@ -58,6 +58,11 @@ export default {
       title: 'Contact — Start a Project | Grow Base',
       description:
         'Send us your website and goals and we’ll reply with personalized insights and a clear plan forward. Grow Base — Tirana, Albania, working globally.',
+    },
+    insights: {
+      title: 'Insights — Weekly Marketing Briefing | Grow Base',
+      description:
+        'Weekly marketing industry updates, with real scenarios for how Grow Base would handle each change for an online shop, a B2B firm or a local business.',
     },
     privacy: {
       title: 'Privacy Policy | Grow Base',
@@ -136,6 +141,12 @@ export default {
       ],
       outro: 'This rhythm of strategy, design, and delivery ensures you see progress every single week.',
       link: 'Read the full process',
+    },
+    insights: {
+      eyebrow: 'Weekly briefing',
+      title: 'What changed in marketing this week, and *what we would do*',
+      intro: 'Two or three industry updates every week, each with real scenarios showing how Grow Base would handle it.',
+      link: 'See all briefings',
     },
     philosophy: {
       eyebrow: 'Our philosophy',
@@ -369,6 +380,41 @@ export default {
       errorSend: 'Something went wrong. Please try again, or write to us at info@growbase.agency.',
       successTitle: 'Thank you — message received',
       successText: 'We’ll review your website and goals and get back to you with personalized insights and a clear plan forward.',
+    },
+  },
+
+  insights: {
+    hero: {
+      eyebrow: 'Weekly briefing',
+      title: 'Industry updates, and what we would *do about them*',
+      lead: 'Every week we read the primary sources, pick the two or three changes that actually affect marketing results, and show how Grow Base would handle each one in different real-world scenarios.',
+    },
+    method: {
+      title: 'How the briefing works',
+      items: [
+        { t: 'Research', p: 'We go to the source first: platform help centres, regulators and official announcements, then credible trade press.' },
+        { t: 'Select', p: 'Only changes that can move revenue, leads or risk make it in. Noise stays out.' },
+        { t: 'Scenarios', p: 'One news item, several businesses. We show how the answer changes with the business and say how solid the evidence is.' },
+      ],
+    },
+    listTitle: 'Latest briefings',
+    updated: 'New briefings every week.',
+    read: 'Read the briefing',
+    minutes: 'min read',
+    week: 'Week',
+    changed: 'What changed',
+    scenariosTitle: 'How we would handle it',
+    situation: 'The situation',
+    plan: 'Our plan',
+    bottom: 'The bottom line',
+    sources: 'Sources',
+    evidence: 'Evidence',
+    confidence: { verified: 'Verified', reported: 'Reported', mixed: 'Mixed evidence' },
+    back: 'All briefings',
+    cta: {
+      title: 'Want this thinking applied to *your business?*',
+      p: 'Send us your website and goals, and we’ll show how these changes affect you and what we would do first.',
+      primary: 'Start a project',
     },
   },
 

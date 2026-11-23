@@ -20,7 +20,7 @@ export default {
     switchTo: 'English',
     switchToLabel: 'View this page in English',
     cta: 'Filloni një projekt',
-    nav: { services: 'Shërbimet', process: 'Procesi', about: 'Rreth nesh', contact: 'Kontakt' },
+    nav: { services: 'Shërbimet', process: 'Procesi', insights: 'Njohuri', about: 'Rreth nesh', contact: 'Kontakt' },
     breadcrumbHome: 'Kryefaqja',
     footer: {
       tagline: 'Një studio marketingu butik. Strategji, kreativitet dhe ekzekutim i qetë.',
@@ -59,6 +59,11 @@ export default {
       title: 'Kontakt — Filloni një projekt | Grow Base',
       description:
         'Na dërgoni faqen tuaj dhe objektivat, dhe do t’ju përgjigjemi me vlerësime të personalizuara dhe një plan të qartë. Grow Base — Tiranë, Shqipëri.',
+    },
+    insights: {
+      title: 'Njohuri — Buletini javor i marketingut | Grow Base',
+      description:
+        'Përditësime javore të marketingut, me skenarë realë se si do ta trajtonte Grow Base secilin ndryshim për një dyqan online, një kompani B2B ose një biznes lokal.',
     },
     privacy: {
       title: 'Politika e Privatësisë | Grow Base',
@@ -137,6 +142,12 @@ export default {
       ],
       outro: 'Ky ritëm strategjie, dizajni dhe realizimi siguron që ta shihni progresin çdo javë.',
       link: 'Lexoni procesin e plotë',
+    },
+    insights: {
+      eyebrow: 'Buletini javor',
+      title: 'Çfarë ndryshoi këtë javë në marketing, dhe *çfarë do të bënim*',
+      intro: 'Dy-tri përditësime të industrisë çdo javë, secili me skenarë realë që tregojnë si do ta trajtonte Grow Base.',
+      link: 'Shiko të gjitha buletinet',
     },
     philosophy: {
       eyebrow: 'Filozofia jonë',
@@ -370,6 +381,41 @@ export default {
       errorSend: 'Ndodhi një gabim. Provoni përsëri, ose na shkruani te info@growbase.agency.',
       successTitle: 'Faleminderit — mesazhi u mor',
       successText: 'Do ta shqyrtojmë faqen dhe objektivat tuaja dhe do t’ju kthejmë përgjigje me vlerësime të personalizuara dhe një plan të qartë.',
+    },
+  },
+
+  insights: {
+    hero: {
+      eyebrow: 'Buletini javor',
+      title: 'Përditësime të industrisë, dhe çfarë do të *bënim ne*',
+      lead: 'Çdo javë lexojmë burimet parësore, zgjedhim dy-tri ndryshimet që ndikojnë vërtet rezultatet e marketingut dhe tregojmë si do ta trajtonte secilin Grow Base në skenarë të ndryshëm të jetës reale.',
+    },
+    method: {
+      title: 'Si funksionon buletini',
+      items: [
+        { t: 'Kërkim', p: 'Shkojmë fillimisht te burimi: qendrat e ndihmës së platformave, rregullatorët dhe njoftimet zyrtare, pastaj mediat e besueshme të specializuara.' },
+        { t: 'Përzgjedhje', p: 'Hyjnë vetëm ndryshimet që mund të lëvizin të ardhurat, lead-et ose rrezikun. Zhurma mbetet jashtë.' },
+        { t: 'Skenarë', p: 'Një lajm, disa biznese. Tregojmë si ndryshon përgjigjja sipas biznesit dhe themi sa e fortë është prova.' },
+      ],
+    },
+    listTitle: 'Buletinet e fundit',
+    updated: 'Buletine të reja çdo javë.',
+    read: 'Lexo buletinin',
+    minutes: 'min lexim',
+    week: 'Java',
+    changed: 'Çfarë ndryshoi',
+    scenariosTitle: 'Si do ta trajtonim',
+    situation: 'Situata',
+    plan: 'Plani ynë',
+    bottom: 'Përfundimi',
+    sources: 'Burimet',
+    evidence: 'Prova',
+    confidence: { verified: 'E verifikuar', reported: 'E raportuar', mixed: 'Prova të përziera' },
+    back: 'Të gjitha buletinet',
+    cta: {
+      title: 'Doni që ky mendim të zbatohet te *biznesi juaj?*',
+      p: 'Na dërgoni faqen tuaj dhe objektivat, dhe do t’ju tregojmë si ju ndikojnë këto ndryshime dhe çfarë do të bënim fillimisht.',
+      primary: 'Filloni një projekt',
     },
   },
 
